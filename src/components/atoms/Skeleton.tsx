@@ -1,9 +1,1 @@
-interface Props {
-  className?: string;
-}
-
-export function Skeleton({ className = "" }: Props) {
-  return (
-    <div className={`animate-pulse bg-gray-200 rounded-md ${className}`} aria-hidden="true" />
-  );
-}
+export { Skeleton } from "@/components/ui/skeleton";

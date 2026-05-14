@@ -2,37 +2,131 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-}
+@layer base {
+  /* ── Light theme ── */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
+    --sidebar: 0 0% 98%;
+    --sidebar-foreground: 222.2 84% 4.9%;
+    --sidebar-border: 214.3 31.8% 91.4%;
 
-html,
-body {
-  height: 100%;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+    /* User chat bubble */
+    --user-bubble-bg: 221.2 83.2% 53.3%;
+    --user-bubble-fg: 210 40% 98%;
 
-/* Smooth scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
+    /* Semantic stat card tokens */
+    --stat-blue-bg:   221 83% 95%;
+    --stat-blue-fg:   221 83% 40%;
+    --stat-red-bg:    0 86% 95%;
+    --stat-red-fg:    0 86% 40%;
+    --stat-green-bg:  142 71% 93%;
+    --stat-green-fg:  142 71% 30%;
+    --stat-amber-bg:  38 92% 93%;
+    --stat-amber-fg:  38 92% 35%;
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+    /* Condition badge tokens */
+    --badge-rose-bg:   0 86% 93%;
+    --badge-rose-fg:   0 86% 38%;
+    --badge-amber-bg:  38 92% 90%;
+    --badge-amber-fg:  38 92% 32%;
+    --badge-sky-bg:    199 89% 90%;
+    --badge-sky-fg:    199 89% 30%;
+  }
+
+  /* ── Dark theme ── */
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 217.2 91.2% 62%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 0 0% 13%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 58%;
+    --accent: 0 0% 13%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 217.2 91.2% 62%;
+    --sidebar: 0 0% 5.5%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-border: 0 0% 14%;
+
+    /* User chat bubble — distinct surface, not blue */
+    --user-bubble-bg: 0 0% 16%;
+    --user-bubble-fg: 0 0% 95%;
+
+    /* Semantic stat card tokens — muted, dark-friendly */
+    --stat-blue-bg:   221 50% 14%;
+    --stat-blue-fg:   217 91% 68%;
+    --stat-red-bg:    0 60% 14%;
+    --stat-red-fg:    0 86% 68%;
+    --stat-green-bg:  142 40% 12%;
+    --stat-green-fg:  142 60% 55%;
+    --stat-amber-bg:  38 60% 12%;
+    --stat-amber-fg:  38 90% 62%;
+
+    /* Condition badge tokens — visible on dark */
+    --badge-rose-bg:   0 55% 16%;
+    --badge-rose-fg:   0 86% 70%;
+    --badge-amber-bg:  38 55% 14%;
+    --badge-amber-fg:  38 90% 65%;
+    --badge-sky-bg:    199 55% 14%;
+    --badge-sky-fg:    199 89% 65%;
   }
 }
+
+@layer base {
+  * { @apply border-border; }
+  html, body { height: 100%; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+/* User chat bubble */
+.bubble-user { background-color: hsl(var(--user-bubble-bg)); color: hsl(var(--user-bubble-fg)); }
+
+/* Stat card utility classes */
+.stat-blue  { background-color: hsl(var(--stat-blue-bg));  color: hsl(var(--stat-blue-fg)); }
+.stat-red   { background-color: hsl(var(--stat-red-bg));   color: hsl(var(--stat-red-fg)); }
+.stat-green { background-color: hsl(var(--stat-green-bg)); color: hsl(var(--stat-green-fg)); }
+.stat-amber { background-color: hsl(var(--stat-amber-bg)); color: hsl(var(--stat-amber-fg)); }
+
+/* Condition badge utility classes */
+.badge-rose  { background-color: hsl(var(--badge-rose-bg));  color: hsl(var(--badge-rose-fg)); }
+.badge-amber { background-color: hsl(var(--badge-amber-bg)); color: hsl(var(--badge-amber-fg)); }
+.badge-sky   { background-color: hsl(var(--badge-sky-bg));   color: hsl(var(--badge-sky-fg)); }
